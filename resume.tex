@@ -1,0 +1,99 @@
+\documentclass[10pt,a4paper]{article}
+
+% Ensure clean Unicode glyph mapping and real inter-word spaces for ATS parsers
+\usepackage{iftex}
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \pdfinterwordspaceon
+    \usepackage{cmap}
+    \usepackage[utf8]{inputenc}
+    \usepackage[T1]{fontenc}
+\fi
+
+% Clean, Calibri-compatible sans-serif font with lining figures for ATS and readability
+\usepackage[sfdefault,lf]{carlito}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\ifPDFTeX
+    % Disable f-ligatures (fi, fl, ff) so ATS parsers extract plain characters,
+    % while preserving en-dashes (--) for date and number ranges.
+    \DisableLigatures[f]{encoding = *, family = *}
+\fi
+
+% Page layout, subtle modern palette, and single-column ATS-safe formatting
+\usepackage[a4paper,top=0.45in,bottom=0.45in,left=0.55in,right=0.55in]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{111827}
+\definecolor{accent}{HTML}{1E3A5F}
+\definecolor{muted}{HTML}{4B5563}
+\definecolor{ruleline}{HTML}{CBD5E1}
+
+\hypersetup{
+    pdftitle={Dharmendra Awasthi - Resume},
+    pdfauthor={Dharmendra Awasthi},
+    pdfsubject={Senior Software Engineer | Distributed Systems Architecture | Technical Leadership}
+}
+
+\pagestyle{empty}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.01}\selectfont
+\raggedright
+\widowpenalty=10000
+\clubpenalty=10000
+
+% Unnumbered sections with modern accent headings and subtle full-width rules (not on subsections)
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\normalsize\bfseries\color{accent}}{}{0pt}{}[\vspace{1.5pt}{\color{ruleline}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+
+% Consistent ATS-friendly bullet list and clean skills list
+\newlist{resumeList}{itemize}{1}
+\setlist[resumeList,1]{
+    label=\textbullet,
+    leftmargin=1.2em,
+    itemsep=1.6pt,
+    topsep=2pt,
+    parsep=0pt,
+    partopsep=0pt
+}
+
+\newlist{skillsList}{itemize}{1}
+\setlist[skillsList,1]{
+    label={},
+    leftmargin=0pt,
+    itemsep=1.6pt,
+    topsep=1.5pt,
+    parsep=0pt,
+    partopsep=0pt
+}
+
+% Single-line logical reading order macros (no layout tables)
+\newcommand{\resumeExperience}[3]{%
+    \vspace{5.5pt}%
+    \needspace{4\baselineskip}%
+    {\noindent\textbf{#1} {\color{muted}\textbar{} \textbf{\mbox{#2}}}\par}\nopagebreak
+    {\noindent\textit{\color{muted}#3}\par}\nopagebreak
+}
+
+\newcommand{\resumeEducation}[3]{%
+    \vspace{3pt}%
+    {\noindent\textbf{#1} {\color{muted}\textbar{}} #3 {\color{muted}\textbar{} \mbox{#2}}\par}%
+}
+
+\begin{document}
+
+\input{sections/header}
+\input{sections/summary}
+\input{sections/skills}
+\input{sections/experience}
+\input{sections/projects}
+\input{sections/education}
+
+\end{document}
