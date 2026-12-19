@@ -15,38 +15,38 @@
 - **Total Experience:** Nearly 10 years (since Feb 2017)
 
 ## Core Verified Themes & Scale Signals
-- **Throughput & Reliability:** 1,500+ TPS e-commerce orchestrator at 99.9% availability; 1M+ Kafka messages/day async leader-worker pipeline; ~1M daily requests (Airtel Customer Query Management); ~800K daily visitors (e-commerce product induction platform); 10M+ subscribers (Airtel region-sharded billing); 5M+ subscribers and millions of daily CDRs via Spring Batch ETL (CSG).
+- **Throughput & Reliability:** 1,500+ TPS e-commerce orchestrator at 99.9% availability using Temporal workflows and the Saga pattern; 1M+ messages/day async leader-worker pipeline on Apache Kafka and ZooKeeper; ~1M daily requests (Airtel Customer Query Management); ~800K daily visitors (e-commerce product induction platform); 10M+ subscribers (Airtel region-sharded billing); 5M+ subscribers and millions of daily CDRs via Spring Batch ETL (CSG).
 - **Latency & Efficiency:** Reduced average API response time by 50% while meeting p99.9 latency SLAs (Ness / Pearson edtech engagement via REST-to-gRPC, Redis caching + concurrency); cut peak-load API latency by 35% (Aristocrat via reactive streams/non-blocking execution); cut API latency from 800 ms to under 200 ms (Oracle via SQL optimization + Redis); improved application runtime by 30% (Amdocs); reduced code duplication by 35% (Airtel); raised throughput by 20% (Aristocrat); sped up feature delivery by 25% via reusable UI library across 3 teams (CSG).
-- **Operational & Delivery Impact:** Cut monthly production issues from 80–100 to 10–15 via Prometheus, Grafana, and ELK alerting to isolate bottlenecks and ship root-cause fixes (Luxoft); delivered MVP in 3 months owning HLD/LLD for 8+ major features (Luxoft); delivered greenfield Content Processing platform comprising 10+ microservices on Java/Spring Boot and Apache Kafka in 4 months (Ness); maintained 100% SLA compliance for production system uptime and incident response across Feb 2017–Sep 2018 (Amdocs); 99.5% availability on event-sourced audit trail powered by RabbitMQ (Aristocrat); 95% test coverage via TDD, Testcontainers, and WireMock across 12+ standardized OpenAPI services (Airtel).
+- **Operational & Delivery Impact:** Cut monthly production issues from 80–100 to 10–15 via Prometheus, Grafana, and ELK alerting to isolate bottlenecks and ship root-cause fixes (Luxoft); delivered MVP in 3 months owning HLD/LLD for 8+ major features (Luxoft); delivered greenfield Content Processing platform comprising 10+ microservices on Java/Spring Boot, Apache Kafka, ZooKeeper, and Temporal/Saga orchestration in 4 months (Ness); maintained 100% SLA compliance for production system uptime and incident response across Feb 2017–Sep 2018 (Amdocs); 99.5% availability on event-sourced audit trail powered by RabbitMQ (Aristocrat); 95% test coverage via TDD, Testcontainers, and WireMock across 12+ standardized OpenAPI services (Airtel).
 - **Staff+ Scope & Cross-Org Leadership:** Owned architecture governance, engineering standards, technical RFCs, capacity planning, SLO/SLI targets, and REST/GraphQL API alignment across 3+ business units (Luxoft); owned cross-team technical strategy and roadmaps across 4 client accounts (Ness); worked with distributed European teams including Poland on banking, e-commerce, and edtech engagements; mentored 4 engineers including 2 trainees converted to full-time offers through ADRs, architecture reviews, and code standards (Ness); led 3 engineers on region-sharded billing microservices serving 10M+ subscribers (Airtel); ran technical and system design interviews (Luxoft).
-- **AI & Modern Platform Engineering:** Built Python RAG pipeline with LangChain and Chroma matching new migration tickets to past fixes and suggesting remedies for a large data-migration program; cut manual catalog description writing by 60% using Generative AI on a multi-source e-commerce catalog aggregator; built runtime feature-toggle system on Spring Cloud Config for staged rollouts and A/B testing without rollbacks or production freezes.
+- **AI & Modern Platform Engineering:** Built Python and Multimodal RAG pipelines with LangChain and Chroma matching new migration tickets to past fixes and suggesting remedies for a large data-migration program; cut manual catalog description writing by 60% using Generative AI on a multi-source e-commerce catalog aggregator; built runtime feature-toggle system on Spring Cloud Config for staged rollouts and A/B testing without rollbacks or production freezes.
 
 ## Technical Inventory
 - **Architecture & Governance:** Distributed Systems, System Design (HLD/LLD), Platform Engineering, Scalability Engineering, Microservices, Event-Driven Architecture, Event Sourcing, CQRS, Saga, Fault Tolerance, Concurrency, Reactive Streams, OAuth 2.0 (OAuth2), mutual TLS (mTLS)
-- **Languages & Frameworks:** Java (17+), Python, Spring Boot, Spring WebFlux, Spring Modulith, Spring Batch, Spring Data JPA (Hibernate), Spring Cloud Config, Resilience4j, Temporal, REST APIs, gRPC, GraphQL, OpenAPI, TM Forum Open APIs, ReactJS
+- **Languages & Frameworks:** Java (17+), Python, Spring Boot, Spring WebFlux, Spring Modulith, Spring Batch, Spring Data JPA (Hibernate), Spring Cloud Config, Resilience4J, Temporal, REST APIs, gRPC, GraphQL, OpenAPI, TM Forum Open APIs, ReactJS
 - **Data & Messaging:** Apache Kafka, ZooKeeper, RabbitMQ, Redis, PostgreSQL, MongoDB, SQL Query Optimization
 - **Cloud & Infra:** AWS (EKS, ECS, ECR, Fargate, Lambda, API Gateway, SQS, SNS, MSK, RDS, Aurora, DynamoDB, ElastiCache, S3, ALB/NLB, VPC, IAM, Secrets Manager, CloudWatch), Docker, Kubernetes, OpenShift
 - **Delivery, Testing & Observability:** Jenkins, Gradle, CI/CD, Testcontainers, WireMock, Prometheus, Grafana, ELK Stack, SLO / SLI, Production Incident Management, Capacity Planning, Distributed Caching, Root-Cause Analysis
-- **AI & LLMs:** GenAI Integration, RAG Pipelines, LangChain, Chroma
+- **AI & LLMs:** GenAI Integration, RAG Pipelines, Multimodal RAG, LangChain, Chroma
 - **Leadership & Strategy:** Cross-Team Technical Strategy, Technical Roadmaps, Technical RFCs, ADRs, Architecture Governance, Engineering Standards, Architecture Reviews, Mentoring, System Design Interviews, Agile/Scrum, TDD, Code Reviews
 
 ## Chronological Experience
 
 ### 1. Luxoft — Senior Software Engineer (Jul 2024 – Present | Bengaluru, India)
 - Domains: Banking (with distributed European teams including Poland), e-commerce (product induction platform with ~800K daily visitors, high-throughput orchestrator, multi-source e-commerce catalog aggregator), large data-migration program.
-- Architected e-commerce orchestrator handling 1,500+ TPS at 99.9% availability with capacity planning tied to SLO/SLI targets.
-- Designed asynchronous leader-worker architecture on Apache Kafka processing 1M+ messages/day.
+- Architected e-commerce orchestrator handling 1,500+ TPS at 99.9% availability using Temporal workflow orchestration and the Saga pattern, with capacity planning tied to SLO/SLI targets.
+- Designed asynchronous leader-worker architecture on Apache Kafka and ZooKeeper processing 1M+ messages/day.
 - Owned HLD and LLD for 8+ major features and shipped MVP in 3 months.
 - Cut monthly production issues from 80–100 to 10–15 on an e-commerce product induction platform serving ~800K daily visitors using Prometheus, Grafana, and ELK alerts to isolate bottlenecks and fix root causes.
-- Wrote Python RAG pipeline using LangChain and Chroma during a large data migration to match new tickets with past fixes and suggest remedies.
+- Wrote Python and Multimodal RAG pipelines using LangChain and Chroma during a large data migration to match new tickets with past fixes and suggest remedies.
 - Built multi-source e-commerce catalog aggregator and cut manual product-description writing by 60% using Generative AI (GenAI).
-- Built OAuth2/mTLS-secured services using Resilience4j for fault tolerance across AWS (EKS, ECS, Lambda, API Gateway, SQS, SNS, RDS, DynamoDB, CloudWatch) and OpenShift with Jenkins and Gradle delivery pipelines.
+- Built OAuth2/mTLS-secured services using Resilience4J for fault tolerance across AWS (EKS, ECS, Lambda, API Gateway, SQS, SNS, RDS, DynamoDB, CloudWatch) and OpenShift with Jenkins and Gradle delivery pipelines.
 - Set engineering standards and governed REST and GraphQL API contracts through technical RFCs across 3+ business units.
 - Worked with distributed European teams (including Poland) on banking systems; ran technical and system design interviews.
 
 ### 2. Ness Digital Engineering — Engineering Lead (May 2023 – May 2024 | Bengaluru, India)
 - Domains: Greenfield Content Processing platform (10+ microservices, Apache Kafka), Pearson edtech engagement with European colleagues.
-- Architected a greenfield Content Processing platform (10+ microservices) in Java, Spring Boot, and Apache Kafka, and delivered it in 4 months.
+- Architected a greenfield Content Processing platform (10+ microservices) in Java, Spring Boot, Apache Kafka, and ZooKeeper with Temporal and Saga orchestration, and delivered it in 4 months.
 - Reduced average API response time by 50% while meeting p99.9 latency SLAs at Pearson through REST-to-gRPC migration, Redis caching, and concurrent processing.
 - Mentored 4 engineers (including 2 trainees who earned full-time offers) through ADRs, architecture reviews, and code standards.
 - Designed runtime feature-toggle system on Spring Cloud Config so teams could run staged rollouts and A/B tests without rollbacks or production freezes.

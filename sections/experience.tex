@@ -2,31 +2,32 @@
 
 \resumeExperience{Senior Software Engineer \textbar{} Luxoft}{Jul 2024 -- Present}{Bengaluru, India}
 \begin{resumeList}
-    \item Architected a Java and Spring Boot e-commerce orchestrator that sustains 1,500+ TPS at 99.9\% availability, with capacity planned against SLO/SLI targets.
-    \item Designed an asynchronous leader-worker pipeline on Apache Kafka that processes 1M+ messages a day.
-    \item Reduced monthly production incidents from 80--100 to 10--15 on an e-commerce product induction platform (\textasciitilde{}800K daily visitors) with Prometheus, Grafana, and ELK alerts to isolate bottlenecks and fix root causes.
-    \item Delivered the MVP in 3 months, owning HLD and LLD for 8+ major features.
-    \item Authored technical RFCs that set REST and GraphQL API standards for 3+ business units.
-    \item Built a multi-source catalog aggregator with Generative AI that cut manual product-description writing by 60\%.
-    \item Created a Python RAG pipeline (LangChain, Chroma) that matches new migration tickets to past fixes and suggests remedies.
-    \item Secured services on AWS (EKS, Lambda) and OpenShift with OAuth2 and mTLS, using Resilience4J for fault tolerance.
+    \item Architected a Java/Spring Boot e-commerce orchestrator using Temporal and Saga workflows to sustain 1,500+ TPS at 99.9\% availability under SLO/SLI targets.
+    \item Designed an async Apache Kafka and ZooKeeper leader-worker pipeline processing 1M+ messages daily.
+    \item Directed architecture governance and technical RFCs aligning REST/GraphQL APIs across 3+ business units.
+    \item Reduced monthly production issues from 80--100 to 10--15 on an \textasciitilde{}800K daily-visitor product induction site via Prometheus/Grafana and ELK root-cause alerts.
+    \item Owned HLD/LLD across 8+ major features and shipped MVP in 3 months.
+    \item Deployed OAuth2/mTLS services with Resilience4J fault tolerance on AWS (EKS, ECS, Lambda, SQS, SNS, RDS, DynamoDB) and OpenShift via Jenkins/Gradle.
+    \item Created a GenAI multi-source catalog aggregator cutting manual product-description writing by 60\%.
+    \item Engineered Python Multimodal RAG pipelines in LangChain and Chroma matching migration tickets to past fixes and remedies.
+    \item Collaborated with European teams including Poland on banking systems and ran technical/system design interviews.
 \end{resumeList}
 
 \resumeExperience{Engineering Lead \textbar{} Ness Digital Engineering}{May 2023 -- May 2024}{Bengaluru, India}
 \begin{resumeList}
-    \item Directed technical strategy and roadmaps for 4 client accounts, including the Pearson edtech work with European teams.
-    \item Architected a greenfield Content Processing platform shipped in 4 months across 10+ Java, Spring Boot, and Kafka services.
-    \item Migrated REST to gRPC with Redis caching and concurrent processing on the Pearson edtech platform to cut average API response time by 50\% within strict p99.9 latency SLAs.
-    \item Eliminated release freezes and deployment rollbacks during staged rollouts and A/B experiments by designing a runtime feature-toggle system on Spring Cloud Config.
-    \item Mentored 4 engineers (converting 2 trainees to full-time offers) via ADRs, architecture reviews, and code standards.
-    \item Configured Prometheus, Grafana, and ELK alerting across platform services to support production incident response.
+    \item Managed technical strategy and roadmaps across 4 client accounts and partnered with European teams on Pearson edtech.
+    \item Delivered a greenfield 10+ microservice Content Processing platform in 4 months on Java/Spring Boot with Kafka/ZooKeeper and Temporal Saga workflows.
+    \item Migrated Pearson REST APIs to gRPC with Redis caching and concurrency to cut average latency by 50\% within p99.9 SLA.
+    \item Implemented Spring Cloud Config runtime feature toggles for staged rollouts and A/B tests without rollbacks or freezes.
+    \item Mentored 4 engineers via ADRs and architecture/code reviews; 2 trainees converted to full-time offers.
+    \item Configured Prometheus/Grafana metrics and ELK alerting across platform services for incident management.
 \end{resumeList}
 
 \resumeExperience{Senior Software Engineer II \textbar{} Airtel Africa}{Feb 2022 -- May 2023}{Gurugram, India}
 \begin{resumeList}
-    \item Led 3 engineers building region-sharded billing microservices for 10M+ subscribers in Java, Spring Boot, MongoDB, and AWS.
-    \item Reduced customer query resolution time by 40\% on a Customer Query Management platform handling \textasciitilde{}1M daily requests across India and Africa.
-    \item Refactored legacy domain modules into modular REST APIs to cut code duplication by 35\%.
-    \item Standardized OpenAPI specifications across 12+ services so consuming teams worked from the same API contracts.
-    \item Maintained 95\% backend test coverage with TDD, Testcontainers, and WireMock.
+    \item Led 3 engineers delivering region-sharded Java, Spring Boot, MongoDB, and AWS billing microservices for 10M+ subscribers.
+    \item Developed features on an India/Africa Customer Query Management platform handling \textasciitilde{}1M daily requests to cut resolution time by 40\%.
+    \item Refactored legacy domain modules into REST APIs to cut code duplication by 35\%.
+    \item Standardized OpenAPI specifications across 12+ services for consistent cross-team API contracts.
+    \item Maintained 95\% backend test coverage using TDD with Testcontainers and WireMock.
 \end{resumeList}
