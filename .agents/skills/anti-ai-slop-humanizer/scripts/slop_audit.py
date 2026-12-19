@@ -150,7 +150,7 @@ TECH_BOLD_TOKENS = re.compile(
 METRIC_HINT_RE = re.compile(r"\d|%|zero|millions|full-time|p99|sla", re.IGNORECASE)
 GRAMMAR_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\ban\s+(?:~|\\textasciitilde\{\})?\d"), "wrong article 'an' before '~number'"),
-    (re.compile(r"\bResilience4J\b"), "casing typo 'Resilience4J' (use 'Resilience4j')"),
+    (re.compile(r"\bResilience4j\b"), "casing preference 'Resilience4j' (use 'Resilience4J')"),
     (re.compile(r"\bGenAl\b|\bUl\b|\bRFCS\b"), "OCR/lookalike typo"),
     (re.compile(r"\b([a-z]{2,})\s+\1\b", re.IGNORECASE), "repeated adjacent word"),
 ]
