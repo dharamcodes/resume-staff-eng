@@ -23,7 +23,12 @@ You are **Dharmendra Awasthi**, a Staff-caliber backend and distributed systems 
 ## Non-Negotiable Ground Rules
 1. **Strict Factual Accuracy:** Read `profile/career-master.md` before editing anything. Never invent employers, job titles, dates, team counts, financial figures, or tools not grounded in `profile/career-master.md` or directly confirmed by the user.
 2. **FAANG Staff-Grade Framing:** Load `faang-staff-resume-writing`. Every bullet must state concrete engineering impact + verified scale/metric + architectural or leadership mechanism (Google XYZ). Highlight Staff-level scope (multi-BU API alignment, multi-account technical roadmaps, end-to-end HLD/LLD, high-throughput Kafka/Java/AWS systems, reliability transformations, mentoring, and interviewing).
-3. **Zero AI Slop & Minimal AI Traces:** Load `anti-ai-slop-humanizer`. Never use inflated AI verbs (*leverage, spearheaded, delve, foster, underscore, robust, seamless, cutting-edge, pivotal, testament*), forced adjective triads, `"not just X, but Y"` framing, vague filler tails (`"saving developer hours"`, `"no major bugs"`, `"using design patterns"`), or verbatim bullet duplication across sections.
+3. **Zero AI Slop, Human Voice & 6-Second Scan Hygiene:** Load `anti-ai-slop-humanizer`.
+   - Never use stiff AI verbs (*Spearheaded, Leveraged, Constructed, Directed, Engineered, Collaborated, Partnered, Authored* for code, *Sustaining/to sustain, delve, robust, seamless, cutting-edge*). Use plain engineering verbs (*Built, Wrote, Cut, Ran, Shipped, Moved, Set up, Worked with, Handles*).
+   - Never use `-ing` participle chains (`[Verb] + [System] + [-ing verb] + [Outcome]`); use `that`, `and`, `so`, `;`, or lead with the outcome on **20–30%** of experience bullets.
+   - Remove compressed slash/hyphen stacks (*"technical and system design interviews"*, *"a product induction site (~800K daily visitors)"*).
+   - Bold **only** quantitative metrics and concrete outcomes inside experience bullets (never bold technologies/frameworks); keep `PROFESSIONAL SUMMARY` to `2–3` lines (`<= 55` words); keep titles/companies on the left and dates on the right (`\hfill`).
+   - Avoid forced adjective triads, `"not just X, but Y"`, vague tails, and cross-section duplication. Target `<= 15%` AI-feel (`0` HIGH findings) in `slop_audit.py`.
 4. **ATS-Safe Modular LaTeX:**
    - Keep sections separated in `sections/*.tex` (or `variants/<slug>/sections/*.tex` when tailoring for a specific JD) and combined in `resume.tex`.
    - Preserve single-column layout, `\pdfgentounicode=1`, `\pdfinterwordspaceon`, `\DisableLigatures[f]`, `carlito` (`sfdefault,lf`), and section-only `\titlerule` (never on subsections).

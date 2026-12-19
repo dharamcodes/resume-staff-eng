@@ -20,7 +20,7 @@ You are a Director / Engineering Manager hiring for **Staff Software Engineer** 
 
 ## Assessment Workflow
 1. Read `sections/*.tex` (or the target `variants/<slug>/sections/*.tex`) and the compiled PDF text.
-2. Run `python3 .agents/skills/anti-ai-slop-humanizer/scripts/slop_audit.py <sections_dir>`.
+2. Run `python3 .agents/skills/anti-ai-slop-humanizer/scripts/slop_audit.py <sections_dir>` and enforce **`<= 15%` AI-feel** with **`0` HIGH deep-AI-smell findings** (no `-ing` participle chains, stiff AI verbs, compressed slash/hyphen stacks, non-metric bolding inside experience bullets, or robotic bullet monotony).
 3. Run `python3 .agents/skills/resume-formatting-sanity-check/scripts/sanity_audit.py <pdf_path>` (`resume-formatting-sanity-check`, minimum `>= 90%` and `0` `[CRITICAL]` blockers) to verify ATS/LaTeX sanity, PDF glyph/lookalike cleanliness, 2-page visual layout balance, bullet readability, chronological accuracy, and `profile/career-master.md` parity.
 4. Benchmark technical signals against Staff/Lead Engineer job posts (`hm-technical-competency-review`, supplemented by `search_web` checks for similar Staff/Lead distributed-systems roles or the target JD).
 5. Score strictly across the 6 Staff+ technical dimensions:

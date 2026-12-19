@@ -13,7 +13,7 @@ Evaluates whether the candidate clears the technical bar for a **Staff Software 
 ## Review Procedure
 1. Read `sections/*.tex` (and `extracted` text of `resume.pdf`).
 2. Benchmark against similar Staff/Lead Engineer postings (using [hm-competency-rubric.md](./references/hm-competency-rubric.md) and live `search_web` checks when targeting a new company/JD).
-3. Run `.agents/skills/anti-ai-slop-humanizer/scripts/slop_audit.py` — hiring managers heavily penalize fluffy, repetitive, or ChatGPT-sounding claims.
+3. Run `.agents/skills/anti-ai-slop-humanizer/scripts/slop_audit.py` and verify **AI-feel <= 15%** and **`0` HIGH findings** (no `-ing` participle chains, stiff AI verbs, compressed slash/hyphen stacks, non-metric bolding inside experience bullets, or robotic bullet monotony).
 4. Score strictly across the 6 weighted dimensions below (`>= 70%` required to pass).
 
 ## Weighted Competency Rubric (100 Points — Pass >= 70%)
@@ -22,7 +22,7 @@ Evaluates whether the candidate clears the technical bar for a **Staff Software 
 2. **Scale, Latency & Reliability Engineering (20 pts):**
    - Concrete TPS/daily-volume scale, availability SLAs, p95/latency optimization mechanisms (Redis, SQL tuning, concurrency), and incident reduction via observability.
 3. **Hands-On Implementation & Stack Rigor (15 pts):**
-   - Credible modern Java (17+), Spring Boot, Python, Kafka, SQL/NoSQL, AWS/Kubernetes, OpenAPI/TDD, and verifiable open-source code (`smc4j`, `tradesmc-api`).
+   - Credible modern Java (17+), Spring Boot, Python, Kafka, SQL/NoSQL, AWS/Kubernetes, OpenAPI/TDD, and verifiable open-source code (`smc4j`, `tragepro-api`).
 4. **Cross-Team & Organizational Leverage (20 pts):**
    - Proof of influence beyond one squad: aligning API contracts across `3+ business units`, owning roadmaps across `4 client accounts`, driving multi-geo collaboration.
 5. **Engineering Bar, Mentoring & Release Safety (10 pts):**

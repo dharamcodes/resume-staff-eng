@@ -20,7 +20,7 @@ Use this workflow whenever asked to tailor a resume for a Job Description or ref
 ### Step 1: Candidate Draft (`staff-candidate`)
 1. Read `profile/career-master.md` (and the target JD if Mode B).
 2. Apply `faang-staff-resume-writing` and `anti-ai-slop-humanizer` to draft/update the modular `.tex` sections using only verified facts.
-3. Run `python3 .agents/skills/anti-ai-slop-humanizer/scripts/slop_audit.py <sections_dir>`.
+3. Run `python3 .agents/skills/anti-ai-slop-humanizer/scripts/slop_audit.py <sections_dir>` and resolve every finding until **AI-feel <= 15%** and **`0` HIGH findings** (zero `-ing` chains, stiff AI verbs, slash/hyphen stacks, or non-metric tech bolds).
 4. Compile twice with `pdflatex -interaction=nonstopmode -halt-on-error resume.tex`, check 0 warnings/overfull boxes, and inspect rendered PNG pages.
 
 ### Step 2: HR Screening (`hr-screener`)
@@ -34,5 +34,5 @@ Use this workflow whenever asked to tailor a resume for a Job Description or ref
 3. Verify **Technical Competency Score >= 70%**.
 
 ### Step 4: Feedback & Gate Check
-- If **ATS >= 95%**, **Formatting Sanity >= 90%** (`0` critical blockers), **HR >= 60%**, and **HM >= 70%** (and `slop_audit.py` is clean): clean intermediate `.aux`/`.log`/`.out` files and finalize the PDF + scorecard summary.
+- If **AI-feel <= 15%** (`0` HIGH findings via `slop_audit.py`), **ATS >= 95%**, **Formatting Sanity >= 90%** (`0` critical blockers), **HR >= 60%**, and **HM >= 70%**: clean intermediate `.aux`/`.log`/`.out` files and finalize the PDF + scorecard summary.
 - If ANY gate fails: pass the exact deductions and concrete line-level critique back to `staff-candidate`, revise `.tex` without inventing unverified facts, recompile, and re-score.

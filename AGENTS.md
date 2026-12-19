@@ -15,13 +15,14 @@ This repository builds ATS-friendly, FAANG-grade Staff Engineer resumes in modul
 
 ## Non-Negotiable Rules
 1. **Zero Fabrication:** Every employer, title, date, system, technology, and number must trace directly to `profile/career-master.md` or explicit user confirmation.
-2. **Human Writing Only:** Follow `.agents/skills/anti-ai-slop-humanizer/SKILL.md` — strip AI buzzwords, forced triplets, generic slop, and duplicated phrasing across sections.
+2. **Human Writing & 6-Second Scan Hygiene:** Follow `.agents/skills/anti-ai-slop-humanizer/SKILL.md` — use plain engineering verbs, avoid `-ing` participle chains and compressed slash/hyphen stacks, vary bullet rhythm (20–30% outcome-first), bold only metrics/outcomes in experience bullets, keep summary to 2–3 lines, and eliminate AI buzzwords, triads, and duplicated phrasing.
 3. **ATS-Safe LaTeX:**
    - Single-column layout only; no `tabular`/`tabularx` layout grids, text boxes, or icon fonts.
    - Keep `glyphtounicode`, `cmap`, `\pdfinterwordspaceon`, `\DisableLigatures[f]`, and `carlito` (`sfdefault,lf`).
    - Divider lines (`\titlerule`) apply strictly to top-level `\section` headings, never subsections.
    - Compile with `pdflatex` twice, verify 0 warnings/overfull boxes, and keep clean 2-page pagination.
 4. **Release Gates for Every Resume Build:**
+   - **Anti-AI-Slop & AI-Feel:** `<= 15%` AI-feel and `0` HIGH findings (verified via `.agents/skills/anti-ai-slop-humanizer/scripts/slop_audit.py`)
    - **ATS Score:** `>= 95%` (verified via `.agents/skills/ats-resume-screener/scripts/ats_audit.py`)
    - **Formatting & Readability Sanity:** `>= 90%` and `0` critical blockers (verified via `.agents/skills/resume-formatting-sanity-check/scripts/sanity_audit.py`)
    - **HR Screening Score:** `>= 60%` against multi-company Staff Engineer career-site postings (or target JD)
