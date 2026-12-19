@@ -21,7 +21,7 @@
 \fi
 
 % Page layout, subtle modern palette, and single-column ATS-safe formatting
-\usepackage[a4paper,top=0.44in,bottom=0.44in,left=0.44in,right=0.44in]{geometry}
+\usepackage[a4paper,top=0.45in,bottom=0.45in,left=0.45in,right=0.45in]{geometry}
 \usepackage[dvipsnames]{xcolor}
 \usepackage{enumitem}
 \usepackage{titlesec}
@@ -40,26 +40,28 @@
 }
 
 \pagestyle{empty}
+\raggedbottom
 \color{ink}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
-\linespread{1.11}\selectfont
+\linespread{1.15}\selectfont
 \raggedright
 \widowpenalty=10000
 \clubpenalty=10000
 
 % Unnumbered sections with modern accent headings and subtle full-width rules (not on subsections)
+\newif\ifaftersection
 \setcounter{secnumdepth}{0}
-\titleformat{\section}{\normalsize\bfseries\color{accent}}{}{0pt}{}[\vspace{1.5pt}{\color{ruleline}\titlerule[0.6pt]}]
-\titlespacing*{\section}{0pt}{8.5pt}{4pt}
+\titleformat{\section}{\normalsize\bfseries\color{accent}}{}{0pt}{}[\vspace{1.5pt}{\color{ruleline}\titlerule[0.6pt]}\global\aftersectiontrue]
+\titlespacing*{\section}{0pt}{9.5pt}{4pt}
 
-% Consistent ATS-friendly bullet list and clean skills list
+% Consistent ATS-friendly bullet list and clean skills list with readable breathing room
 \newlist{resumeList}{itemize}{1}
 \setlist[resumeList,1]{
     label=\textbullet,
     leftmargin=1.15em,
-    itemsep=1.5pt,
-    topsep=1.5pt,
+    itemsep=2.8pt,
+    topsep=2.5pt,
     parsep=0pt,
     partopsep=0pt
 }
@@ -68,7 +70,7 @@
 \setlist[skillsList,1]{
     label={},
     leftmargin=0pt,
-    itemsep=1.5pt,
+    itemsep=2.0pt,
     topsep=1.5pt,
     parsep=0pt,
     partopsep=0pt
@@ -76,14 +78,14 @@
 
 % Single-line logical reading order macros (no layout tables)
 \newcommand{\resumeExperience}[3]{%
-    \vspace{6pt}%
+    \par\ifaftersection\global\aftersectionfalse\vspace{1.5pt}\else\vspace{8.5pt}\fi%
     \needspace{4\baselineskip}%
-    {\noindent\textbf{#1}\hfill{\color{muted}\mbox{#2}}\par}\nopagebreak
+    {\noindent\textbf{#1}\hfill\mbox{\color{muted}#2}\par}\nopagebreak
     {\noindent\textit{\color{muted}#3}\par}\nopagebreak
 }
 
 \newcommand{\resumeEducation}[3]{%
-    \vspace{5pt}%
+    \par\ifaftersection\global\aftersectionfalse\vspace{1.5pt}\else\vspace{5pt}\fi%
     {\noindent #1 {\color{muted}\textbar{}} #3\hfill{\color{muted}\mbox{#2}}\par}%
 }
 
@@ -93,7 +95,6 @@
 \input{sections/summary}
 \input{sections/skills}
 \input{sections/experience}
-\input{sections/early-career}
 \input{sections/projects}
 \input{sections/education}
 
