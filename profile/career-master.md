@@ -23,7 +23,7 @@
 
 ## Technical Inventory
 - **Architecture & Governance:** Distributed Systems, System Design (HLD/LLD), Platform Engineering, Scalability Engineering, Microservices, Event-Driven Architecture, Event Sourcing, CQRS, Saga, Fault Tolerance, Concurrency, Reactive Streams, OAuth 2.0 (OAuth2), mutual TLS (mTLS)
-- **Languages & Frameworks:** Java (17+), Python, Spring Boot, Spring WebFlux, Spring Modulith, Spring Batch, Spring Data JPA (Hibernate), Spring Cloud Config, Resilience4J, Temporal, REST APIs, gRPC, GraphQL, OpenAPI, TM Forum Open APIs, ReactJS
+- **Languages & Frameworks:** Java (17+), Python, Spring Boot, Spring WebFlux, Spring Modulith, Spring Batch, Spring Data JPA (Hibernate), Spring Cloud Config, Resilience4j, Temporal, REST APIs, gRPC, GraphQL, OpenAPI, TM Forum Open APIs, ReactJS
 - **Data & Messaging:** Apache Kafka, ZooKeeper, RabbitMQ, Redis, PostgreSQL, MongoDB, SQL Query Optimization
 - **Cloud & Infra:** AWS (EKS, ECS, ECR, Fargate, Lambda, API Gateway, SQS, SNS, MSK, RDS, Aurora, DynamoDB, ElastiCache, S3, ALB/NLB, VPC, IAM, Secrets Manager, CloudWatch), Docker, Kubernetes, OpenShift
 - **Delivery, Testing & Observability:** Jenkins, Gradle, CI/CD, Testcontainers, WireMock, Prometheus, Grafana, ELK Stack, SLO / SLI, Production Incident Management, Capacity Planning, Distributed Caching, Root-Cause Analysis
@@ -40,7 +40,7 @@
 - Cut monthly production issues from 80–100 to 10–15 on an e-commerce product induction platform serving ~800K daily visitors using Prometheus, Grafana, and ELK alerts to isolate bottlenecks and fix root causes.
 - Wrote Python and Multimodal RAG pipelines using LangChain and Chroma during a large data migration to match new tickets with past fixes and suggest remedies.
 - Built multi-source e-commerce catalog aggregator and cut manual product-description writing by 60% using Generative AI (GenAI).
-- Built OAuth2/mTLS-secured services using Resilience4J for fault tolerance across AWS (EKS, ECS, Lambda, API Gateway, SQS, SNS, RDS, DynamoDB, CloudWatch) and OpenShift with Jenkins and Gradle delivery pipelines.
+- Built OAuth2/mTLS-secured services using Resilience4j for fault tolerance across AWS (EKS, ECS, Lambda, API Gateway, SQS, SNS, RDS, DynamoDB, CloudWatch) and OpenShift with Jenkins and Gradle delivery pipelines.
 - Set engineering standards and governed REST and GraphQL API contracts through technical RFCs across 3+ business units.
 - Worked with distributed European teams (including Poland) on banking systems; ran technical and system design interviews.
 
