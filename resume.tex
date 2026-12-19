@@ -21,7 +21,7 @@
 \fi
 
 % Page layout, subtle modern palette, and single-column ATS-safe formatting
-\usepackage[a4paper,top=0.40in,bottom=0.40in,left=0.50in,right=0.50in]{geometry}
+\usepackage[a4paper,top=0.48in,bottom=0.48in,left=0.52in,right=0.52in]{geometry}
 \usepackage[dvipsnames]{xcolor}
 \usepackage{enumitem}
 \usepackage{titlesec}
@@ -43,7 +43,7 @@
 \color{ink}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
-\linespread{1.03}\selectfont
+\linespread{1.14}\selectfont
 \raggedright
 \widowpenalty=10000
 \clubpenalty=10000
@@ -51,15 +51,15 @@
 % Unnumbered sections with modern accent headings and subtle full-width rules (not on subsections)
 \setcounter{secnumdepth}{0}
 \titleformat{\section}{\normalsize\bfseries\color{accent}}{}{0pt}{}[\vspace{1.5pt}{\color{ruleline}\titlerule[0.6pt]}]
-\titlespacing*{\section}{0pt}{7.5pt}{3.5pt}
+\titlespacing*{\section}{0pt}{10pt}{4.5pt}
 
 % Consistent ATS-friendly bullet list and clean skills list
 \newlist{resumeList}{itemize}{1}
 \setlist[resumeList,1]{
     label=\textbullet,
     leftmargin=1.2em,
-    itemsep=1.6pt,
-    topsep=1.6pt,
+    itemsep=2.1pt,
+    topsep=1.9pt,
     parsep=0pt,
     partopsep=0pt
 }
@@ -68,23 +68,23 @@
 \setlist[skillsList,1]{
     label={},
     leftmargin=0pt,
-    itemsep=1.5pt,
-    topsep=1.5pt,
+    itemsep=2.2pt,
+    topsep=2pt,
     parsep=0pt,
     partopsep=0pt
 }
 
 % Single-line logical reading order macros (no layout tables)
 \newcommand{\resumeExperience}[3]{%
-    \vspace{5pt}%
+    \vspace{7pt}%
     \needspace{4\baselineskip}%
-    {\noindent\textbf{#1} {\color{muted}\textbar{} \textbf{\mbox{#2}}}\par}\nopagebreak
+    {\noindent\textbf{#1} {\color{muted}\textbar{} \mbox{#2}}\par}\nopagebreak
     {\noindent\textit{\color{muted}#3}\par}\nopagebreak
 }
 
 \newcommand{\resumeEducation}[3]{%
-    \vspace{4pt}%
-    {\noindent\textbf{#1} {\color{muted}\textbar{}} #3 {\color{muted}\textbar{} \mbox{#2}}\par}%
+    \vspace{5pt}%
+    {\noindent #1 {\color{muted}\textbar{}} #3 {\color{muted}\textbar{} \mbox{#2}}\par}%
 }
 
 \begin{document}
