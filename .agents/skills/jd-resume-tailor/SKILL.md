@@ -24,14 +24,15 @@ Use this workflow whenever asked to tailor a resume for a Job Description or ref
 4. Compile twice with `pdflatex -interaction=nonstopmode -halt-on-error resume.tex`, check 0 warnings/overfull boxes, and inspect rendered PNG pages.
 
 ### Step 2: HR Screening (`hr-screener`)
-1. Run `python3 .agents/skills/ats-resume-screener/scripts/ats_audit.py <pdf_path> [--jd <jd_file>]`.
-2. Verify **ATS Score >= 95%**.
+1. Run `python3 .agents/skills/ats-resume-screener/scripts/ats_audit.py <pdf_path> [--jd <jd_file>]` and verify **ATS Score >= 95%**.
+2. Run `python3 .agents/skills/resume-formatting-sanity-check/scripts/sanity_audit.py <pdf_path>` and verify **Formatting & Readability Sanity >= 90%** (`0` critical blockers).
 3. Evaluate against multi-company career-site Staff Engineer benchmarks (or the target JD) using `hr-career-site-benchmark`, verifying **HR Screening Score >= 60%**.
 
 ### Step 3: Hiring Manager Assessment (`hiring-manager`)
-1. Evaluate technical depth, distributed systems rigor, Staff+ org leverage, and anti-slop authenticity using `hm-technical-competency-review`.
-2. Verify **Technical Competency Score >= 70%**.
+1. Verify formatting/readability sanity (`sanity_audit.py`) and AI-slop cleanliness (`slop_audit.py`).
+2. Evaluate technical depth, distributed systems rigor, Staff+ org leverage, and anti-slop authenticity using `hm-technical-competency-review`.
+3. Verify **Technical Competency Score >= 70%**.
 
 ### Step 4: Feedback & Gate Check
-- If **ATS >= 95%**, **HR >= 60%**, and **HM >= 70%** (and `slop_audit.py` is clean): clean intermediate `.aux`/`.log`/`.out` files and finalize the PDF + scorecard summary.
+- If **ATS >= 95%**, **Formatting Sanity >= 90%** (`0` critical blockers), **HR >= 60%**, and **HM >= 70%** (and `slop_audit.py` is clean): clean intermediate `.aux`/`.log`/`.out` files and finalize the PDF + scorecard summary.
 - If ANY gate fails: pass the exact deductions and concrete line-level critique back to `staff-candidate`, revise `.tex` without inventing unverified facts, recompile, and re-score.

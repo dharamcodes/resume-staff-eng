@@ -63,6 +63,15 @@ PARTICIPLE_TAIL_RE = re.compile(
     re.IGNORECASE,
 )
 EM_DASH_RE = re.compile(r"---|—")
+LLM_COMPOUND_RE = re.compile(
+    r"\b(?!event-driven\b)[A-Za-z0-9/]+-(?:tied|standardized|aligned|focused|enabled|backed|powered|secured|grade)\b",
+    re.IGNORECASE,
+)
+WHILE_GERUND_RE = re.compile(r"\bwhile\s+[a-z]+ing\b", re.IGNORECASE)
+DOUBLE_BY_RE = re.compile(r"\bby\s+[\d.~]+%?\s+[^.]{0,35}\bby\s+[a-z]+ing\b", re.IGNORECASE)
+XYZ_TEMPLATE_RE = re.compile(
+    r"^[A-Z][a-z]+(?:ed|t)?\s+[^.]{5,75}?\s+(?:by|through|via|using|after)\s+[a-z]+ing\b"
+)
 
 
 def strip_latex(text: str) -> str:
@@ -120,6 +129,14 @@ def main() -> int:
             if f.name != "skills.tex" and TRIAD_RE.search(clean):
                 m = TRIAD_RE.search(clean)
                 findings.append(f"[TRIAD-CHECK] {f.name}:{lineno}: '{m.group(0)}' -> {clean}")
+            if f.name != "skills.tex" and LLM_COMPOUND_RE.search(clean):
+                m = LLM_COMPOUND_RE.search(clean)
+                findings.append(f"[LLM-COMPOUND] {f.name}:{lineno}: '{m.group(0)}' -> {clean}")
+            if f.name != "skills.tex" and WHILE_GERUND_RE.search(clean):
+                m = WHILE_GERUND_RE.search(clean)
+                findings.append(f"[WHILE-GERUND] {f.name}:{lineno}: '{m.group(0)}' -> {clean}")
+            if f.name != "skills.tex" and DOUBLE_BY_RE.search(clean):
+                findings.append(f"[DOUBLE-BY] {f.name}:{lineno}: {clean}")
 
         if f.name not in ("skills.tex", "projects.tex"):
             for lineno, b in extract_bullets(f):
@@ -142,6 +159,12 @@ def main() -> int:
                     f"[DUPLICATE-BULLET sim={sim:.2f}] {f1}:{l1} vs {f2}:{l2}\n"
                     f"  A: {b1}\n  B: {b2}"
                 )
+
+    formula_hits = sum(1 for _, _, b in all_bullets if XYZ_TEMPLATE_RE.search(b))
+    if all_bullets and (formula_hits / len(all_bullets)) > 0.45:
+        findings.append(
+            f"[FORMULA-MONOTONY] {formula_hits}/{len(all_bullets)} bullets use identical 'Verb ... by/through/using -ing' structure"
+        )
 
     total_bullets = max(1, len(all_bullets))
     ai_signal_pct = round(min(100.0, (len(findings) / total_bullets) * 100.0), 1)

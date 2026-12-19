@@ -21,7 +21,7 @@
 \fi
 
 % Page layout, subtle modern palette, and single-column ATS-safe formatting
-\usepackage[a4paper,top=0.45in,bottom=0.45in,left=0.55in,right=0.55in]{geometry}
+\usepackage[a4paper,top=0.40in,bottom=0.40in,left=0.50in,right=0.50in]{geometry}
 \usepackage[dvipsnames]{xcolor}
 \usepackage{enumitem}
 \usepackage{titlesec}
@@ -43,7 +43,7 @@
 \color{ink}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
-\linespread{1.01}\selectfont
+\linespread{1.03}\selectfont
 \raggedright
 \widowpenalty=10000
 \clubpenalty=10000
@@ -51,7 +51,7 @@
 % Unnumbered sections with modern accent headings and subtle full-width rules (not on subsections)
 \setcounter{secnumdepth}{0}
 \titleformat{\section}{\normalsize\bfseries\color{accent}}{}{0pt}{}[\vspace{1.5pt}{\color{ruleline}\titlerule[0.6pt]}]
-\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titlespacing*{\section}{0pt}{7.5pt}{3.5pt}
 
 % Consistent ATS-friendly bullet list and clean skills list
 \newlist{resumeList}{itemize}{1}
@@ -59,7 +59,7 @@
     label=\textbullet,
     leftmargin=1.2em,
     itemsep=1.6pt,
-    topsep=2pt,
+    topsep=1.6pt,
     parsep=0pt,
     partopsep=0pt
 }
@@ -68,7 +68,7 @@
 \setlist[skillsList,1]{
     label={},
     leftmargin=0pt,
-    itemsep=1.6pt,
+    itemsep=1.5pt,
     topsep=1.5pt,
     parsep=0pt,
     partopsep=0pt
@@ -76,14 +76,14 @@
 
 % Single-line logical reading order macros (no layout tables)
 \newcommand{\resumeExperience}[3]{%
-    \vspace{5.5pt}%
+    \vspace{5pt}%
     \needspace{4\baselineskip}%
     {\noindent\textbf{#1} {\color{muted}\textbar{} \textbf{\mbox{#2}}}\par}\nopagebreak
     {\noindent\textit{\color{muted}#3}\par}\nopagebreak
 }
 
 \newcommand{\resumeEducation}[3]{%
-    \vspace{3pt}%
+    \vspace{4pt}%
     {\noindent\textbf{#1} {\color{muted}\textbar{}} #3 {\color{muted}\textbar{} \mbox{#2}}\par}%
 }
 
@@ -93,6 +93,7 @@
 \input{sections/summary}
 \input{sections/skills}
 \input{sections/experience}
+\input{sections/early-career}
 \input{sections/projects}
 \input{sections/education}
 

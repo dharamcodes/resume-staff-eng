@@ -4,7 +4,7 @@ This repository builds ATS-friendly, FAANG-grade Staff Engineer resumes in modul
 
 ## Workspace Layout
 - `resume.tex` — Root LaTeX template combining modular section files (`sections/*.tex`).
-- `sections/` — Modular section files (`header.tex`, `summary.tex`, `skills.tex`, `experience.tex`, `projects.tex`, `education.tex`; optional `highlights.tex`).
+- `sections/` — Modular section files (`header.tex`, `summary.tex`, `skills.tex`, `experience.tex`, `early-career.tex`, `projects.tex`, `education.tex`; optional `highlights.tex`).
 - `profile/career-master.md` — Canonical source-of-truth fact inventory for Dharmendra Awasthi.
 - `variants/` — Target directory for JD-tailored resume builds (`variants/<company>-<role>/`) so the generic cold/referral master in `sections/` stays intact.
 - `.agents/agents/` — Three specialized agents:
@@ -23,5 +23,6 @@ This repository builds ATS-friendly, FAANG-grade Staff Engineer resumes in modul
    - Compile with `pdflatex` twice, verify 0 warnings/overfull boxes, and keep clean 2-page pagination.
 4. **Release Gates for Every Resume Build:**
    - **ATS Score:** `>= 95%` (verified via `.agents/skills/ats-resume-screener/scripts/ats_audit.py`)
+   - **Formatting & Readability Sanity:** `>= 90%` and `0` critical blockers (verified via `.agents/skills/resume-formatting-sanity-check/scripts/sanity_audit.py`)
    - **HR Screening Score:** `>= 60%` against multi-company Staff Engineer career-site postings (or target JD)
    - **Hiring Manager Technical Score:** `>= 70%` against Staff/Lead Engineer technical competencies
